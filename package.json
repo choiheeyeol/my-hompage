@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build || exit 0",
+    "build": "vite build && npm run prerender",
+    "prerender": "vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs || echo \"[prerender] 건너뜀 - 일반 방식으로 배포합니다\"",
     "preview": "vite preview"
   },
   "dependencies": {
