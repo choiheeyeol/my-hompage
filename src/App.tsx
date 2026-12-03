@@ -18,15 +18,6 @@ const App: React.FC = () => {
     }
   };
 
-  // 모든 a 태그에 onClick 추가
-  <a 
-    href="#contact"
-    onClick={(e) => {
-      e.preventDefault();
-      scrollToSection('contact');
-    }}
-    className="..."
-  ></a>
   return (
     <div className="min-h-screen bg-slate-50 font-sans selection:bg-amber-500 selection:text-white">
       <nav className="fixed top-0 w-full z-50 bg-white/90 backdrop-blur-md border-b border-slate-100 shadow-sm" aria-label="주요 네비게이션">
@@ -84,7 +75,7 @@ const App: React.FC = () => {
     
       {/* 카카오톡 상담 플로팅 버튼 */}
       <a
-        href="http://pf.kakao.com/_vBlxjM"
+        href="https://pf.kakao.com/_vBlxjM"
         target="_blank"
         rel="noopener noreferrer"
         className="fixed bottom-6 right-6 z-50 flex items-center justify-center w-14 h-14 bg-[#FEE500] hover:bg-[#FDD800] rounded-full shadow-lg transition-transform hover:scale-105"

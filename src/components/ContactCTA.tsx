@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Send, Phone, Clock, ChevronRight, RotateCcw } from 'lucide-react';
+import { Phone, Clock, ChevronRight, RotateCcw, CheckCircle2 } from 'lucide-react';
 
 // GTM dataLayer 타입을 위한 선언
 declare global {
@@ -10,6 +10,8 @@ declare global {
 
 const ContactCTA: React.FC = () => {
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isSending, setIsSending] = useState(false);
+  const [sendError, setSendError] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
@@ -31,12 +33,28 @@ const ContactCTA: React.FC = () => {
     "기타 문의",
   ];
 
-  const GOOGLE_FORM_BASE_URL = "https://docs.google.com/forms/d/e/1FAIpQLScGHwnt6SUrNvP-oKE9Wo6_AL_xPBzdCHYQ-XY8_zEniT1bTQ/viewform?embedded=true";
+  // 구글 설문지로 바로 전송 (설문지에서 '이메일 수집' 끄기, 이름·연락처 외 질문은 '필수' 해제 필요)
+  const GOOGLE_FORM_ACTION_URL = "https://docs.google.com/forms/d/e/1FAIpQLScGHwnt6SUrNvP-oKE9Wo6_AL_xPBzdCHYQ-XY8_zEniT1bTQ/formResponse";
   const ENTRY_IDS = {
     name: "entry.2005620554",
     phone: "entry.1045781291",
     category: "entry.1404194098",
-    message: "entry.812510821" 
+    businessType: "entry.2103956121",
+    hasEmployee: "entry.1145088585",
+    propertyAction: "entry.806162211",
+    lifecycleStage: "entry.510252353",
+    message: "entry.812510821"
+  };
+  // 홈페이지 선택지 → 구글 설문지 선택지 (글자가 정확히 같아야 저장됨)
+  const CATEGORY_MAP: Record<string, string> = {
+    "재산세제 (양도·상속·증여)": "재산제세(양도,상속,증여)",
+  };
+  const EMPLOYEE_MAP: Record<string, string> = {
+    "있음": "근로자 있음 (4대보험 가입)",
+    "없음": "근로자 없음 (대표자 1인)",
+  };
+  const PROPERTY_MAP: Record<string, string> = {
+    "계약/사망 전 (사전 절세 플랜)": "계약 / 사망 전 (사전 절세 플랜)",
   };
 
   const formatPhoneNumber = (value: string) => {
@@ -58,37 +76,53 @@ const ContactCTA: React.FC = () => {
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const buildFormBody = () => {
+    const body = new URLSearchParams();
+    body.append(ENTRY_IDS.name, formData.name);
+    body.append(ENTRY_IDS.phone, formData.phone);
+    body.append(ENTRY_IDS.category, CATEGORY_MAP[formData.category] || formData.category);
+    if (formData.businessType) body.append(ENTRY_IDS.businessType, formData.businessType);
+    if (formData.hasEmployee) body.append(ENTRY_IDS.hasEmployee, EMPLOYEE_MAP[formData.hasEmployee] || formData.hasEmployee);
+    if (formData.propertyAction) body.append(ENTRY_IDS.propertyAction, PROPERTY_MAP[formData.propertyAction] || formData.propertyAction);
+    if (formData.lifecycleStage) body.append(ENTRY_IDS.lifecycleStage, formData.lifecycleStage);
+    const extra = formData.crisisType ? `\n\n[세부 필요 사항] ${formData.crisisType}` : '';
+    body.append(ENTRY_IDS.message, formData.message + extra);
+    body.append('pageHistory', '0,1,2,3,4,5,6');
+    return body;
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isSending) return;
+    setIsSending(true);
+    setSendError(false);
 
-    // [구글 연동 핵심] GTM 데이터 전송
-    if (window.dataLayer) {
-      window.dataLayer.push({
-        'event': 'form_submission',
-        'ga4_id': 'G-CMZRDGY4K0',
-        'consult_category': formData.category,
-        'user_name': formData.name
+    try {
+      await fetch(GOOGLE_FORM_ACTION_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: buildFormBody().toString(),
       });
-    }
 
-    setIsSubmitted(true);
+      // GTM 이벤트 (개인정보는 보내지 않음)
+      if (window.dataLayer) {
+        window.dataLayer.push({
+          'event': 'form_submission',
+          'ga4_id': 'G-CMZRDGY4K0',
+          'consult_category': formData.category
+        });
+      }
+      setIsSubmitted(true);
+    } catch {
+      setSendError(true);
+    } finally {
+      setIsSending(false);
+    }
   };
 
   const handleGoHome = () => {
     window.location.href = "/";
-  };
-
-  const getPrefilledUrl = () => {
-    const params = new URLSearchParams();
-    params.append(ENTRY_IDS.name, formData.name);
-    params.append(ENTRY_IDS.phone, formData.phone);
-    params.append(ENTRY_IDS.category, formData.category);
-    
-    // 추가 정보를 메시지란에 함께 전송
-    const extraInfo = `\n\n[추가 정보]\n사업형태: ${formData.businessType}\n직원유무: ${formData.hasEmployee}\n진행단계: ${formData.lifecycleStage || formData.propertyAction || '기본'}`;
-    params.append(ENTRY_IDS.message, formData.message + extraInfo); 
-    
-    return `${GOOGLE_FORM_BASE_URL}&${params.toString()}`;
   };
 
   const renderDynamicFields = () => {
@@ -169,7 +203,7 @@ const ContactCTA: React.FC = () => {
             </div>
           </div>
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">근로자(4대보험) 유무</label>
+            <label htmlFor="hasEmployee" className="block text-sm font-medium text-slate-700 mb-1">근로자(4대보험) 유무</label>
             <select id="hasEmployee" value={formData.hasEmployee} onChange={handleChange} className="w-full px-4 py-3 rounded-lg border border-slate-300 outline-none focus:ring-2 focus:ring-amber-500 bg-white">
               <option value="">선택해주세요</option>
               <option value="있음">근로자 있음 (4대보험 가입)</option>
@@ -240,17 +274,17 @@ const ContactCTA: React.FC = () => {
                 <h3 className="text-2xl font-bold text-slate-900 mb-6">1:1 맞춤 컨설팅 신청서</h3>
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-sm font-medium text-slate-700 mb-1">성함 / 회사명</label>
+                    <label htmlFor="name" className="block text-sm font-medium text-slate-700 mb-1">성함 / 회사명</label>
                     <input type="text" id="name" required value={formData.name} onChange={handleChange} className="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-amber-500 outline-none" placeholder="홍길동" />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-slate-700 mb-1">연락처</label>
+                    <label htmlFor="phone" className="block text-sm font-medium text-slate-700 mb-1">연락처</label>
                     <input type="tel" id="phone" required value={formData.phone} onChange={handleChange} className="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-amber-500 outline-none" placeholder="010-0000-0000" />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-1">상담 희망 분야</label>
+                  <label htmlFor="category" className="block text-sm font-medium text-slate-700 mb-1">상담 희망 분야</label>
                   <select id="category" value={formData.category} onChange={handleChange} className="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-amber-500 outline-none bg-white font-bold text-amber-700">
                     {serviceOptions.map(option => <option key={option} value={option}>{option}</option>)}
                   </select>
@@ -259,32 +293,33 @@ const ContactCTA: React.FC = () => {
                 {renderDynamicFields()}
 
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-1">상세 문의 내용</label>
+                  <label htmlFor="message" className="block text-sm font-medium text-slate-700 mb-1">상세 문의 내용</label>
                   <textarea id="message" name="message" rows={3} value={formData.message} onChange={handleChange} className="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-amber-500 outline-none resize-none" placeholder="문의하실 내용을 적어주세요."></textarea>
                 </div>
 
-                <button type="submit" className="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-4 rounded-lg transition-all shadow-md transform active:scale-[0.98]">
-                  1:1 맞춤 세무상담 신청
+                {sendError && (
+                  <p className="text-sm text-red-600 bg-red-50 border border-red-200 rounded-lg px-4 py-3">
+                    전송 중 문제가 생겼습니다. 잠시 후 다시 시도하시거나 0507-1407-2553으로 전화 주세요.
+                  </p>
+                )}
+
+                <button type="submit" disabled={isSending} className="w-full bg-slate-900 hover:bg-slate-800 disabled:bg-slate-400 disabled:cursor-wait text-white font-bold py-4 rounded-lg transition-all shadow-md transform active:scale-[0.98]">
+                  {isSending ? '접수 중입니다...' : '1:1 맞춤 세무상담 신청'}
                 </button>
               </form>
             ) : (
-              <div className="w-full animate-in fade-in duration-700">
-                <div className="flex items-center justify-between mb-4">
-                  <h3 className="text-lg font-bold text-amber-700 italic">상담 신청 접수 중...</h3>
-                  <button onClick={handleGoHome} className="flex items-center space-x-1 text-xs font-bold text-slate-500 hover:text-slate-800 bg-slate-100 px-3 py-2 rounded-full transition-all border border-slate-200">
-                    <RotateCcw size={14} />
-                    <span>메인으로 이동</span>
-                  </button>
-                </div>
-                <iframe
-                  src={getPrefilledUrl()}
-                  width="100%"
-                  height="650"
-                  frameBorder="0"
-                  className="rounded-xl border border-slate-200 shadow-inner"
-                >
-                  로드 중…
-                </iframe>
+              <div className="w-full h-full flex flex-col items-center justify-center text-center py-16 animate-in fade-in duration-700">
+                <CheckCircle2 className="w-16 h-16 text-amber-500 mb-6" />
+                <h3 className="text-2xl font-bold text-slate-900 mb-3">상담 신청이 접수되었습니다</h3>
+                <p className="text-slate-600 leading-relaxed mb-8">
+                  {formData.name}님, 신청해 주셔서 감사합니다.<br />
+                  내용을 검토한 뒤 남겨주신 연락처({formData.phone})로<br />
+                  연락드리겠습니다.
+                </p>
+                <button onClick={handleGoHome} className="flex items-center space-x-2 text-sm font-bold text-slate-600 hover:text-slate-900 bg-slate-100 px-5 py-3 rounded-full transition-all border border-slate-200">
+                  <RotateCcw size={16} />
+                  <span>메인으로 이동</span>
+                </button>
               </div>
             )}
           </div>

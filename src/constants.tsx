@@ -39,7 +39,7 @@ export const CAREER_HISTORY: CareerItem[] = [
     description: "창업진흥원 예비창업패키지 멘토, 기술개발진흥원 등 정부/기술 개발 평가위원 활동" }, 
   { 
     id: 'cert',  // 추가
-    period: "2004 - 2005", 
+    period: "2004", 
     description: "세무사 자격 취득 및 전문 세무 서비스 개시" },
 ];
 

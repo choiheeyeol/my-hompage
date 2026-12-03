@@ -12,7 +12,7 @@ const Footer: React.FC = () => {
             <h2 className="text-white text-2xl font-bold mb-4">최희열 세무회계사무소</h2>
             <div className="text-sm leading-relaxed mb-4 max-w-sm space-y-1">
               <p className="text-slate-300 font-medium">
-                대표자: 최희열 | 사업자등록번호: [119-12-26520]
+                대표자: 최희열 | 사업자등록번호: 119-12-26520
               </p>
               <p className="pt-2">
                 고객의 성공이 곧 우리의 성공입니다.<br/>

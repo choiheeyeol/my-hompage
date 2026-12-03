@@ -12,7 +12,7 @@ const Introduction: React.FC = () => {
               <div className="w-24 h-24 sm:w-28 sm:h-28 mr-5 flex items-center justify-center flex-shrink-0 bg-amber-500/10 rounded-full border-2 border-amber-500/30">
                 <img 
                   src="/logo.png" 
-                  alt="SB Tax Logo" 
+                  alt="SB(Success &amp; Balance) 로고" 
                   className="w-full h-full object-contain p-2"
                   onError={(e) => {
                     const target = e.target as HTMLImageElement;
@@ -21,7 +21,7 @@ const Introduction: React.FC = () => {
                     if (parent && !parent.querySelector('.fallback-text')) {
                       const span = document.createElement('span');
                       span.className = 'fallback-text text-3xl sm:text-4xl font-bold text-amber-500';
-                      span.textContent = 'SB';
+                      span.textContent = '최';
                       parent.appendChild(span);
                     }
                   }}
@@ -30,6 +30,7 @@ const Introduction: React.FC = () => {
               <div>
                 <h2 className="text-2xl sm:text-3xl font-bold text-amber-400">대표 세무사 최희열</h2>
                 <p className="text-sm sm:text-base text-slate-400 mt-2">최희열세무회계사무소</p>
+                <p className="text-xs text-amber-500/80 mt-1 tracking-wide">SB · 성공(Success)과 균형(Balance)</p>
               </div>
             </div>
             
@@ -41,9 +42,9 @@ const Introduction: React.FC = () => {
             <p className="text-slate-400 leading-relaxed mb-8 text-lg">
               {/* 수정된 소개 문구: 2004년 합격 및 컨설팅 경험 강조 */}
               <strong>전문서비스 개시 이후</strong>, 오랜 기간 실무 경험을 쌓았습니다. <br className="hidden md:block"/>
-              단순히 세금을 계산하는 것을 넘어, **정부 기관 위탁 컨설팅 노하우**를 바탕으로<br className="hidden md:block"/>
+              단순히 세금을 계산하는 것을 넘어, <strong className="text-slate-200">정부 기관 위탁 컨설팅 노하우</strong>를 바탕으로<br className="hidden md:block"/>
               사업의 시작부터 경영 개선, 그리고 사업 정리까지 <br className="hidden md:block"/>
-              **전 생애주기**에 걸쳐 귀하의 재무 건전성과 성장을 지키는 전략적 파트너가 되겠습니다.
+              <strong className="text-slate-200">전 생애주기</strong>에 걸쳐 귀하의 재무 건전성과 성장을 지키는 전략적 파트너가 되겠습니다.
             </p>
 
             <div className="flex flex-col sm:flex-row sm:items-center space-y-4 sm:space-y-0 sm:space-x-6 mb-8">
