@@ -302,7 +302,7 @@ const ContactCTA: React.FC = () => {
                   <p className="font-bold text-slate-700 mb-1">개인정보 수집·이용 안내</p>
                   <p>· 수집 항목: 성함/회사명, 연락처, 상담 희망 분야 및 입력하신 상담 내용</p>
                   <p>· 이용 목적: 상담 신청 접수 및 상담 회신</p>
-                  <p>· 보유 기간: 상담 완료 후 1년 (삭제 요청 시 지체 없이 파기)</p>
+                  <p>· 보유 기간: 상담 완료 후 3개월 (삭제 요청 시 지체 없이 파기)</p>
                   <p className="mt-1">동의를 거부하실 수 있으나, 이 경우 온라인 상담 신청이 제한됩니다. 자세한 내용은 <a href="/privacy.html" target="_blank" rel="noopener noreferrer" className="underline hover:text-slate-900">개인정보처리방침</a>을 확인해 주세요.</p>
                   <label htmlFor="agree" className="flex items-center mt-3 cursor-pointer text-sm text-slate-800 font-medium">
                     <input type="checkbox" id="agree" required checked={agreed} onChange={(e) => setAgreed(e.target.checked)} className="w-4 h-4 mr-2 accent-amber-600" />
