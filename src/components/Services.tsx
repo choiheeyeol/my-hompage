@@ -14,7 +14,7 @@ const Services: React.FC = () => {
           <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mt-2">주요 서비스 및 전문 분야</h2>
           <p className="mt-4 text-slate-600 max-w-2xl mx-auto">
             20년 이상의 숙련된 풍부한 경험과 정부 기관 컨설팅 노하우를 바탕으로 <br/>
-            고객의 상황에 꼭 필요한 <strong>최적의 세무 전략</strong>을 제공합니다.
+            고객의 상황에 꼭 필요한 <strong>맞춤형 세무 전략</strong>을 제공합니다.
           </p>
         </div>
 

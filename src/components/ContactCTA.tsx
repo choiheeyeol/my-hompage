@@ -12,6 +12,7 @@ const ContactCTA: React.FC = () => {
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isSending, setIsSending] = useState(false);
   const [sendError, setSendError] = useState(false);
+  const [agreed, setAgreed] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
@@ -28,7 +29,7 @@ const ContactCTA: React.FC = () => {
   const serviceOptions = [
     "기장 대리 및 세무 신고",
     "세무 조정 및 기업 재무 진단",
-    "재산세제 (양도·상속·증여)",
+    "재산제세 (양도·상속·증여)",
     "사업 생애주기 및 위기 관리 컨설팅",
     "기타 문의",
   ];
@@ -47,7 +48,7 @@ const ContactCTA: React.FC = () => {
   };
   // 홈페이지 선택지 → 구글 설문지 선택지 (글자가 정확히 같아야 저장됨)
   const CATEGORY_MAP: Record<string, string> = {
-    "재산세제 (양도·상속·증여)": "재산제세(양도,상속,증여)",
+    "재산제세 (양도·상속·증여)": "재산제세(양도,상속,증여)",
   };
   const EMPLOYEE_MAP: Record<string, string> = {
     "있음": "근로자 있음 (4대보험 가입)",
@@ -214,8 +215,8 @@ const ContactCTA: React.FC = () => {
       );
     }
 
-    // 3. 재산세제 (모든 필드 복구)
-    if (formData.category === "재산세제 (양도·상속·증여)") {
+    // 3. 재산제세 (모든 필드 복구)
+    if (formData.category === "재산제세 (양도·상속·증여)") {
       return (
         <div className="space-y-5 animate-in fade-in slide-in-from-top-2 duration-500">
           <div className="p-4 bg-slate-50 rounded-lg border border-slate-200">
@@ -245,7 +246,7 @@ const ContactCTA: React.FC = () => {
             <div className="relative z-10">
               <h2 className="text-3xl font-bold mb-6">전문가를 통해 귀하의 사업을 진단하세요</h2> 
               <p className="text-slate-300 mb-10 text-lg">
-                정확한 데이터 작성이 <strong>최적의 절세 결과</strong>를 만듭니다.<br/>
+                사업 현황에 맞춘 <strong>1:1 상담</strong>을 준비해 드립니다.<br/>
                 상담 분야에 맞춰 정보를 입력해주시면 더욱 상세한 진단이 가능합니다.
               </p>
               <div className="space-y-6">
@@ -295,6 +296,18 @@ const ContactCTA: React.FC = () => {
                 <div>
                   <label htmlFor="message" className="block text-sm font-medium text-slate-700 mb-1">상세 문의 내용</label>
                   <textarea id="message" name="message" rows={3} value={formData.message} onChange={handleChange} className="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-amber-500 outline-none resize-none" placeholder="문의하실 내용을 적어주세요."></textarea>
+                </div>
+
+                <div className="p-4 bg-slate-50 rounded-lg border border-slate-200 text-xs text-slate-600 leading-relaxed">
+                  <p className="font-bold text-slate-700 mb-1">개인정보 수집·이용 안내</p>
+                  <p>· 수집 항목: 성함/회사명, 연락처, 상담 희망 분야 및 입력하신 상담 내용</p>
+                  <p>· 이용 목적: 상담 신청 접수 및 상담 회신</p>
+                  <p>· 보유 기간: 상담 완료 후 1년 (삭제 요청 시 지체 없이 파기)</p>
+                  <p className="mt-1">동의를 거부하실 수 있으나, 이 경우 온라인 상담 신청이 제한됩니다. 자세한 내용은 <a href="/privacy.html" target="_blank" rel="noopener noreferrer" className="underline hover:text-slate-900">개인정보처리방침</a>을 확인해 주세요.</p>
+                  <label htmlFor="agree" className="flex items-center mt-3 cursor-pointer text-sm text-slate-800 font-medium">
+                    <input type="checkbox" id="agree" required checked={agreed} onChange={(e) => setAgreed(e.target.checked)} className="w-4 h-4 mr-2 accent-amber-600" />
+                    개인정보 수집·이용에 동의합니다. (필수)
+                  </label>
                 </div>
 
                 {sendError && (

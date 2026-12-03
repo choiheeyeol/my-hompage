@@ -65,7 +65,7 @@ const Introduction: React.FC = () => {
              
              <h4 className="text-xl font-bold text-white mb-8 border-b border-slate-700 pb-4 flex justify-between items-center">
                 <span>주요 약력</span>
-                <span className="text-xs text-amber-500 font-normal px-2 py-1 bg-amber-500/10 rounded-full border border-amber-500/20">Certified</span>
+                <span className="text-xs text-amber-500 font-normal px-2 py-1 bg-amber-500/10 rounded-full border border-amber-500/20">세무사</span>
              </h4>
              
              <div className="space-y-6 relative">

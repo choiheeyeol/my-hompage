@@ -27,7 +27,7 @@ const Header: React.FC = () => {
         
         <p className="text-slate-300 text-lg md:text-xl max-w-2xl mx-auto mt-6 font-light">
           정부기관 컨설팅 경험과 숙련된 세무 노하우로 복잡한 문제의 해답을 제시합니다.<br />
-          오직 사업의 본질에만 집중하실 수 있도록 가장 든든한 파트너가 되겠습니다.
+          오직 사업의 본질에만 집중하실 수 있도록 든든한 파트너가 되겠습니다.
         </p>
 
         <div className="pt-8">
