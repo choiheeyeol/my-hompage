@@ -93,7 +93,7 @@ export const SERVICES: ServiceItem[] = [
 
 export const CONTACT_INFO = {
   phone: "0507-1407-2553",
-  email: "ctao.choi@gmail.com",
+  email: "info@choiheeyeoltax.com",
   address: "인천광역시 계양구 계양대로 82, 201호(작전동.덕영빌딩)",
   fax: "032-555-2597"
 };
