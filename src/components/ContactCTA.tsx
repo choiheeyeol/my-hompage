@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Phone, Clock, ChevronRight, RotateCcw, CheckCircle2 } from 'lucide-react';
 
 // GTM dataLayer 타입을 위한 선언
@@ -13,6 +13,18 @@ const ContactCTA: React.FC = () => {
   const [isSending, setIsSending] = useState(false);
   const [sendError, setSendError] = useState(false);
   const [agreed, setAgreed] = useState(false);
+
+  // 다른 페이지에서 '?category=closure' 로 들어오면 폐업·사업정리 상담으로 자동 선택
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('category') === 'closure') {
+      setFormData(prev => ({
+        ...prev,
+        category: '사업 생애주기 및 위기 관리 컨설팅',
+        lifecycleStage: '폐업 또는 사업 정리 예정',
+      }));
+    }
+  }, []);
   const [formData, setFormData] = useState({
     name: '',
     phone: '',

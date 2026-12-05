@@ -1,20 +1,26 @@
-// 빌드된 dist/index.html 안에 홈페이지 내용을 미리 채워 넣습니다.
+// 빌드된 각 페이지의 HTML 안에 내용을 미리 채워 넣습니다.
 // 네이버 등 자바스크립트를 잘 실행하지 못하는 검색 로봇도 내용을 읽을 수 있게 됩니다.
 import fs from 'node:fs'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 
 const root = process.cwd()
-const htmlPath = path.join(root, 'dist', 'index.html')
 const serverEntry = path.join(root, 'dist-ssr', 'entry-server.js')
+const mod = await import(pathToFileURL(serverEntry).href)
 
-const { render } = await import(pathToFileURL(serverEntry).href)
-const appHtml = render()
+const pages = [
+  { file: 'dist/index.html', render: mod.render },
+  { file: 'dist/closure/index.html', render: mod.renderClosure },
+]
 
-const template = fs.readFileSync(htmlPath, 'utf-8')
 const marker = '<div id="root"></div>'
-if (!template.includes(marker)) {
-  throw new Error('dist/index.html 에서 <div id="root"></div> 를 찾지 못했습니다.')
+for (const page of pages) {
+  const htmlPath = path.join(root, page.file)
+  const template = fs.readFileSync(htmlPath, 'utf-8')
+  if (!template.includes(marker)) {
+    throw new Error(`${page.file} 에서 <div id="root"></div> 를 찾지 못했습니다.`)
+  }
+  const appHtml = page.render()
+  fs.writeFileSync(htmlPath, template.replace(marker, `<div id="root">${appHtml}</div>`))
+  console.log(`prerender 완료: ${page.file} (${appHtml.length.toLocaleString()}자)`)
 }
-fs.writeFileSync(htmlPath, template.replace(marker, `<div id="root">${appHtml}</div>`))
-console.log(`prerender 완료: ${appHtml.length.toLocaleString()}자 삽입`)

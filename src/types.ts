@@ -19,6 +19,7 @@ export interface ServiceItem {
   benefit: string;  // 추가
   description: string;
   features: string[];
+  detailLink?: { href: string; label: string };
 }
 
 export interface ContactInfo {  // 새로 추가

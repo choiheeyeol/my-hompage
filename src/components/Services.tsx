@@ -44,6 +44,11 @@ const Services: React.FC = () => {
                   </li>
                 ))}
               </ul>
+              {service.detailLink && (
+                <a href={service.detailLink.href} className="mt-6 inline-flex items-center justify-center px-5 py-3 rounded-lg border-2 border-amber-500 text-amber-700 font-semibold hover:bg-amber-50 transition-colors">
+                  {service.detailLink.label} →
+                </a>
+              )}
             </div>
           ))}
         </div>

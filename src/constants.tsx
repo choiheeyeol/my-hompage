@@ -88,6 +88,7 @@ export const SERVICES: ServiceItem[] = [
       "소상공인 사업 정리 컨설팅 다수 수행 및 폐업 관련 세무 컨설팅",
       "서울신용보증재단 위탁 사업 연계를 통한 경영 안정화 지원", 
     ],
+    detailLink: { href: "/closure/", label: "폐업·사업정리 세무 컨설팅 자세히 보기" },
   },
 ];
 
