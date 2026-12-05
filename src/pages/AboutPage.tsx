@@ -29,7 +29,7 @@ const AboutPage: React.FC = () => (
             <p>안녕하십니까, 대표 세무사 최희열입니다.</p>
             <p>
               <strong className="text-slate-900">SB는 성공(Success)과 균형(Balance)의 머리글자</strong>입니다.
-              저는 성공과 균형을 추구하는 세무회계 서비스를 통해, 고객의 사업과 삶의 균형을 소중하게 생각합니다.
+              고객의 사업과 삶, 그 균형을 소중히 여기겠습니다.
             </p>
             <p>
               <strong className="text-slate-900">'납세자의 정당한 권리, 합리적인 세무회계'</strong>라는 원칙 아래,
