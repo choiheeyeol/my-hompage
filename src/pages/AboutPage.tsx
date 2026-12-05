@@ -16,7 +16,7 @@ const AboutPage: React.FC = () => (
         <div className="max-w-4xl mx-auto text-center">
           <img src="/logo.png" alt="SB(Success & Balance) 로고" width={112} height={112} className="mx-auto w-28 h-28 object-contain mb-6" />
           <p className="text-amber-400 font-medium tracking-[0.2em] text-sm uppercase mb-3">세무회계 인온SB</p>
-          <h1 className="text-3xl md:text-5xl font-bold font-serif">정당한 세금권리, 합리적인 세무회계</h1>
+          <h1 className="text-3xl md:text-5xl font-bold font-serif">납세자의 정당한 권리, 합리적인 세무회계</h1>
           <p className="mt-6 text-slate-300 text-lg">최희열세무회계사무소 · 대표 세무사 최희열</p>
         </div>
       </header>
@@ -32,7 +32,7 @@ const AboutPage: React.FC = () => (
               저는 성공과 균형을 추구하는 세무회계 서비스를 통해, 고객의 사업과 삶의 균형을 소중하게 생각합니다.
             </p>
             <p>
-              <strong className="text-slate-900">'정당한 세금권리, 합리적인 세무회계'</strong>라는 원칙 아래,
+              <strong className="text-slate-900">'납세자의 정당한 권리, 합리적인 세무회계'</strong>라는 원칙 아래,
               고객이 세법에 따라 누릴 수 있는 권리를 꼼꼼히 확인하고 합리적인 방법으로 세무 업무를 처리하겠습니다.
             </p>
             <p>
