@@ -2,10 +2,12 @@ import React, { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 
 // 상세 페이지(폐업·사업정리, 재산제세, FAQ 등)에서 함께 쓰는 위쪽 메뉴
+// mobileOnly: 넓은 화면 메뉴에서는 빼고 휴대폰 메뉴에만 보여 줌 (홈은 로고로 이동 가능)
 export const SUB_NAV_LINKS = [
-  { href: '/', label: '홈' },
+  { href: '/', label: '홈', mobileOnly: true },
   { href: '/#introduction', label: '세무사 소개' },
-  { href: '/#services', label: '서비스' },
+  { href: '/#services', label: '서비스', mobileOnly: true },
+  { href: '/bookkeeping/', label: '기장·세무신고' },
   { href: '/property/', label: '양도·상속·증여' },
   { href: '/closure/', label: '폐업·사업정리' },
   { href: '/faq/', label: '자주 묻는 질문' },
@@ -27,7 +29,7 @@ const SiteNav: React.FC<Props> = ({ current, consultHref = '/#contact' }) => {
             <span className="text-amber-600">최희열</span> 세무회계사무소
           </a>
           <div className="hidden lg:flex items-center space-x-7 whitespace-nowrap">
-            {SUB_NAV_LINKS.map((l) => (
+            {SUB_NAV_LINKS.filter((l) => !('mobileOnly' in l && l.mobileOnly)).map((l) => (
               <a key={l.href} href={l.href} aria-current={l.href === current ? 'page' : undefined} className={`transition-colors font-medium ${l.href === current ? 'text-amber-600' : 'text-slate-600 hover:text-amber-600'}`}>{l.label}</a>
             ))}
             <a href={consultHref} className="px-4 py-2 rounded-full bg-slate-900 text-white text-sm font-medium hover:bg-slate-800 transition-colors">상담신청</a>

@@ -11,6 +11,7 @@ const mod = await import(pathToFileURL(serverEntry).href)
 const pages = [
   { file: 'dist/index.html', render: mod.render },
   { file: 'dist/closure/index.html', render: mod.renderClosure },
+  { file: 'dist/bookkeeping/index.html', render: mod.renderBookkeeping },
   { file: 'dist/property/index.html', render: mod.renderProperty },
   { file: 'dist/faq/index.html', render: mod.renderFaq, jsonLd: mod.faqJsonLd },
 ]

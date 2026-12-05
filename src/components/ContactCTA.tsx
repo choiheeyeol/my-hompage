@@ -23,6 +23,8 @@ const ContactCTA: React.FC = () => {
         category: '사업 생애주기 및 위기 관리 컨설팅',
         lifecycleStage: '폐업 또는 사업 정리 예정',
       }));
+    } else if (params.get('category') === 'bookkeeping') {
+      setFormData(prev => ({ ...prev, category: '기장 대리 및 세무 신고' }));
     } else if (params.get('category') === 'property') {
       setFormData(prev => ({ ...prev, category: '재산제세 (양도·상속·증여)' }));
     }

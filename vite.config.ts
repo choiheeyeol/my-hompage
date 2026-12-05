@@ -12,6 +12,7 @@ export default defineConfig({
         closure: resolve(__dirname, 'closure/index.html'),
         faq: resolve(__dirname, 'faq/index.html'),
         property: resolve(__dirname, 'property/index.html'),
+        bookkeeping: resolve(__dirname, 'bookkeeping/index.html'),
       },
     },
   },
