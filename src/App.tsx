@@ -31,7 +31,7 @@ const App: React.FC = () => {
             
             {/* Desktop Menu */}
             <div className="hidden lg:flex items-center space-x-7 whitespace-nowrap">
-              <button onClick={() => scrollToSection('introduction')} className="text-slate-600 hover:text-amber-600 transition-colors font-medium">세무사 소개</button>
+              <a href="/about/" className="text-slate-600 hover:text-amber-600 transition-colors font-medium">세무사 소개</a>
               <a href="/bookkeeping/" className="text-slate-600 hover:text-amber-600 transition-colors font-medium">기장·세무신고</a>
               <a href="/property/" className="text-slate-600 hover:text-amber-600 transition-colors font-medium">양도·상속·증여</a>
               <a href="/closure/" className="text-slate-600 hover:text-amber-600 transition-colors font-medium">폐업·사업정리</a>
@@ -53,7 +53,7 @@ const App: React.FC = () => {
           {mobileMenuOpen && (
             <div className="lg:hidden py-4 space-y-2 border-t border-slate-100">
               <button onClick={() => { window.scrollTo({ top: 0, behavior: 'smooth' }); setMobileMenuOpen(false); }} className="block w-full text-left px-4 py-2 text-slate-600 hover:text-amber-600 hover:bg-slate-50 transition-colors font-medium">홈</button>
-              <button onClick={() => scrollToSection('introduction')} className="block w-full text-left px-4 py-2 text-slate-600 hover:text-amber-600 hover:bg-slate-50 transition-colors font-medium">세무사 소개</button>
+              <a href="/about/" className="block w-full text-left px-4 py-2 text-slate-600 hover:text-amber-600 hover:bg-slate-50 transition-colors font-medium">세무사 소개</a>
               <button onClick={() => scrollToSection('services')} className="block w-full text-left px-4 py-2 text-slate-600 hover:text-amber-600 hover:bg-slate-50 transition-colors font-medium">서비스</button>
               <a href="/bookkeeping/" className="block w-full text-left px-4 py-2 text-slate-600 hover:text-amber-600 hover:bg-slate-50 transition-colors font-medium">기장·세무신고</a>
               <a href="/property/" className="block w-full text-left px-4 py-2 text-slate-600 hover:text-amber-600 hover:bg-slate-50 transition-colors font-medium">양도·상속·증여</a>

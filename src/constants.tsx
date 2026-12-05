@@ -94,6 +94,8 @@ export const SERVICES: ServiceItem[] = [
   },
 ];
 
+export const MAP_URL = "https://map.kakao.com/?urlX=438823.0000000013&urlY=1119971.000000001&urlLevel=3&itemId=8114559&q=%EC%B5%9C%ED%9D%AC%EC%97%B4%EC%84%B8%EB%AC%B4%ED%9A%8C%EA%B3%84%EC%82%AC%EB%AC%B4%EC%86%8C&srcid=8114559&map_type=TYPE_MAP";
+
 export const CONTACT_INFO = {
   phone: "0507-1407-2553",
   email: "info@choiheeyeoltax.com",

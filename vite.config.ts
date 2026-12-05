@@ -13,6 +13,7 @@ export default defineConfig({
         faq: resolve(__dirname, 'faq/index.html'),
         property: resolve(__dirname, 'property/index.html'),
         bookkeeping: resolve(__dirname, 'bookkeeping/index.html'),
+        about: resolve(__dirname, 'about/index.html'),
       },
     },
   },

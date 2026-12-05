@@ -5,7 +5,7 @@ import { Menu, X } from 'lucide-react';
 // mobileOnly: 넓은 화면 메뉴에서는 빼고 휴대폰 메뉴에만 보여 줌 (홈은 로고로 이동 가능)
 export const SUB_NAV_LINKS = [
   { href: '/', label: '홈', mobileOnly: true },
-  { href: '/#introduction', label: '세무사 소개' },
+  { href: '/about/', label: '세무사 소개' },
   { href: '/#services', label: '서비스', mobileOnly: true },
   { href: '/bookkeeping/', label: '기장·세무신고' },
   { href: '/property/', label: '양도·상속·증여' },
