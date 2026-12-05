@@ -11,12 +11,14 @@ const mod = await import(pathToFileURL(serverEntry).href)
 const pages = [
   { file: 'dist/index.html', render: mod.render },
   { file: 'dist/closure/index.html', render: mod.renderClosure },
+  { file: 'dist/faq/index.html', render: mod.renderFaq, jsonLd: mod.faqJsonLd },
 ]
 
 const marker = '<div id="root"></div>'
 for (const page of pages) {
   const htmlPath = path.join(root, page.file)
-  const template = fs.readFileSync(htmlPath, 'utf-8')
+  let template = fs.readFileSync(htmlPath, 'utf-8')
+  if (page.jsonLd) template = template.replace('<!--FAQ_JSONLD-->', page.jsonLd())
   if (!template.includes(marker)) {
     throw new Error(`${page.file} 에서 <div id="root"></div> 를 찾지 못했습니다.`)
   }

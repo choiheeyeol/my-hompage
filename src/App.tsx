@@ -30,17 +30,18 @@ const App: React.FC = () => {
             </div>
             
             {/* Desktop Menu */}
-            <div className="hidden md:flex items-center space-x-8">
+            <div className="hidden lg:flex items-center space-x-8 whitespace-nowrap">
               <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="text-slate-600 hover:text-amber-600 transition-colors font-medium">홈</button>
               <button onClick={() => scrollToSection('introduction')} className="text-slate-600 hover:text-amber-600 transition-colors font-medium">세무사 소개</button>
               <button onClick={() => scrollToSection('services')} className="text-slate-600 hover:text-amber-600 transition-colors font-medium">서비스</button>
               <a href="/closure/" className="text-slate-600 hover:text-amber-600 transition-colors font-medium">폐업·사업정리</a>
+              <a href="/faq/" className="text-slate-600 hover:text-amber-600 transition-colors font-medium">자주 묻는 질문</a>
               <button onClick={() => scrollToSection('contact')} className="px-4 py-2 rounded-full bg-slate-900 text-white text-sm font-medium hover:bg-slate-800 transition-colors">상담신청</button>
             </div>
 
             {/* Mobile Menu Button */}
             <button 
-              className="md:hidden p-2 text-slate-600 hover:text-amber-600 transition-colors"
+              className="lg:hidden p-2 text-slate-600 hover:text-amber-600 transition-colors"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label="메뉴 열기/닫기"
             >
@@ -50,11 +51,12 @@ const App: React.FC = () => {
 
           {/* Mobile Menu */}
           {mobileMenuOpen && (
-            <div className="md:hidden py-4 space-y-2 border-t border-slate-100">
+            <div className="lg:hidden py-4 space-y-2 border-t border-slate-100">
               <button onClick={() => { window.scrollTo({ top: 0, behavior: 'smooth' }); setMobileMenuOpen(false); }} className="block w-full text-left px-4 py-2 text-slate-600 hover:text-amber-600 hover:bg-slate-50 transition-colors font-medium">홈</button>
               <button onClick={() => scrollToSection('introduction')} className="block w-full text-left px-4 py-2 text-slate-600 hover:text-amber-600 hover:bg-slate-50 transition-colors font-medium">세무사 소개</button>
               <button onClick={() => scrollToSection('services')} className="block w-full text-left px-4 py-2 text-slate-600 hover:text-amber-600 hover:bg-slate-50 transition-colors font-medium">서비스</button>
               <a href="/closure/" className="block w-full text-left px-4 py-2 text-slate-600 hover:text-amber-600 hover:bg-slate-50 transition-colors font-medium">폐업·사업정리</a>
+              <a href="/faq/" className="block w-full text-left px-4 py-2 text-slate-600 hover:text-amber-600 hover:bg-slate-50 transition-colors font-medium">자주 묻는 질문</a>
               <button onClick={() => scrollToSection('contact')} className="block w-full text-left px-4 py-2 text-slate-600 hover:text-amber-600 hover:bg-slate-50 transition-colors font-medium">상담신청</button>
             </div>
           )}
