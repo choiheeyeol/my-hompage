@@ -4,6 +4,7 @@ import { renderToString } from 'react-dom/server'
 import App from './App.tsx'
 import ClosurePage from './pages/ClosurePage.tsx'
 import FaqPage from './pages/FaqPage.tsx'
+import PropertyPage from './pages/PropertyPage.tsx'
 import { FAQ_ITEMS } from './faqData.ts'
 
 export function render(): string {
@@ -42,4 +43,12 @@ export function faqJsonLd(): string {
     })),
   }
   return `<script type="application/ld+json">${JSON.stringify(data)}</script>`
+}
+
+export function renderProperty(): string {
+  return renderToString(
+    <StrictMode>
+      <PropertyPage />
+    </StrictMode>,
+  )
 }

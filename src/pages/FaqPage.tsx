@@ -1,49 +1,17 @@
-import React, { useState } from 'react';
-import { Menu, X, MessageCircle, ChevronDown } from 'lucide-react';
+import React from 'react';
+import { MessageCircle, ChevronDown } from 'lucide-react';
 import Footer from '../components/Footer';
+import SiteNav from '../components/SiteNav';
 import { FAQ_ITEMS } from '../faqData';
 import { CONTACT_INFO } from '../constants';
 
 // 자주 묻는 질문 페이지 (/faq/)
-const navLinks = [
-  { href: '/', label: '홈' },
-  { href: '/#introduction', label: '세무사 소개' },
-  { href: '/#services', label: '서비스' },
-  { href: '/closure/', label: '폐업·사업정리' },
-  { href: '/faq/', label: '자주 묻는 질문' },
-];
 
 const FaqPage: React.FC = () => {
-  const [menuOpen, setMenuOpen] = useState(false);
 
   return (
     <div className="min-h-screen bg-slate-50 font-sans selection:bg-amber-500 selection:text-white">
-      <nav className="fixed top-0 w-full z-50 bg-white/90 backdrop-blur-md border-b border-slate-100 shadow-sm" aria-label="주요 네비게이션">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16">
-            <a href="/" className="font-serif text-lg md:text-xl font-bold text-slate-900 tracking-tight">
-              <span className="text-amber-600">최희열</span> 세무회계사무소
-            </a>
-            <div className="hidden lg:flex items-center space-x-8 whitespace-nowrap">
-              {navLinks.map((l) => (
-                <a key={l.href} href={l.href} className={`transition-colors font-medium ${l.href === '/faq/' ? 'text-amber-600' : 'text-slate-600 hover:text-amber-600'}`}>{l.label}</a>
-              ))}
-              <a href="/#contact" className="px-4 py-2 rounded-full bg-slate-900 text-white text-sm font-medium hover:bg-slate-800 transition-colors">상담신청</a>
-            </div>
-            <button className="lg:hidden p-2 text-slate-600 hover:text-amber-600 transition-colors" onClick={() => setMenuOpen(!menuOpen)} aria-label="메뉴 열기/닫기">
-              {menuOpen ? <X size={24} /> : <Menu size={24} />}
-            </button>
-          </div>
-          {menuOpen && (
-            <div className="lg:hidden py-4 space-y-2 border-t border-slate-100">
-              {navLinks.map((l) => (
-                <a key={l.href} href={l.href} className="block px-4 py-2 text-slate-600 hover:text-amber-600 hover:bg-slate-50 font-medium">{l.label}</a>
-              ))}
-              <a href="/#contact" className="block px-4 py-2 text-slate-600 hover:text-amber-600 hover:bg-slate-50 font-medium">상담신청</a>
-            </div>
-          )}
-        </div>
-      </nav>
+      <SiteNav current="/faq/" />
 
       <main className="pt-16">
         <header className="bg-slate-900 text-white py-16 px-4">

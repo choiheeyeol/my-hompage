@@ -11,6 +11,7 @@ export default defineConfig({
         main: resolve(__dirname, 'index.html'),
         closure: resolve(__dirname, 'closure/index.html'),
         faq: resolve(__dirname, 'faq/index.html'),
+        property: resolve(__dirname, 'property/index.html'),
       },
     },
   },
