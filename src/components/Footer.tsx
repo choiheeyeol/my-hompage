@@ -68,8 +68,8 @@ const Footer: React.FC = () => {
           </div>
 
           <div className="flex space-x-4">
-             <a href="/privacy.html" className="hover:text-white transition-colors" target="_blank" rel="noopener noreferrer">개인정보처리방침</a>
-             <a href="/terms.html" className="hover:text-white transition-colors" target="_blank" rel="noopener noreferrer">이용약관</a>
+             <a href="/privacy" className="hover:text-white transition-colors" target="_blank" rel="noopener noreferrer">개인정보처리방침</a>
+             <a href="/terms" className="hover:text-white transition-colors" target="_blank" rel="noopener noreferrer">이용약관</a>
           </div>
         </div>
       </div>
