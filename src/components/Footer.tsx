@@ -19,6 +19,17 @@ const Footer: React.FC = () => {
                 정직하고 투명한 세무 서비스로 보답하겠습니다.
               </p>
             </div>
+            {/* 한국세무사회 국민세금교실(거래처편) 바로가기: 세무사회 요청에 따른 작은 텍스트 링크 */}
+            <p className="mt-3 text-[13px] leading-relaxed">
+              <a
+                href="https://www.youtube.com/playlist?list=PLcgw18wIW7J8"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="opacity-80 hover:opacity-100 hover:text-[#c9a227] hover:underline focus-visible:opacity-100 focus-visible:text-[#c9a227] focus-visible:underline underline-offset-[3px] transition-colors"
+              >
+                한국세무사회 국민세금교실(거래처편) 무료교육 ↗
+              </a>
+            </p>
           </div>
           
           <div className="col-span-1 md:col-span-2 lg:col-span-2">
