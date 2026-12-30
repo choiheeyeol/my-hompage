@@ -26,18 +26,16 @@ export const CAREER_HISTORY: CareerItem[] = [
   { id: 'current', period: "2005 - 현재",
     description: "최희열세무회계사무소 대표 세무사 (사업 생애주기별 컨설팅 전문)" },
   { id: 'seoul', period: "2023 - 현재",
-    description: "서울신용보증재단 위기 소상공인 조기 발굴 및 선제 지원 등 경영개선 컨설팅 수행" },
+    description: "서울신용보증재단 위기 소상공인 조기 발굴·선제 지원 경영개선 컨설팅" },
   { id: 'semas', period: "2018 - 현재",
     description: "소상공인시장진흥공단 사업정리 컨설턴트" },
   { id: 'mentor', period: "2018 - 2020",
     description: "창업진흥원 예비창업패키지 전담 멘토" },
-  { id: 'advisor', period: "2009 - 2013",
-    description: "한국세무사회·중부지방세무사회 중소기업위원회 자문위원 (위촉직)" },
-  { id: 'land', period: "2005 - 현재",
-    description: "토지보상 등의 세무 업무 수행" },
   { id: 'cert', period: "2004",
-    description: "세무사 자격 취득 및 전문 세무 서비스 개시" },
+    description: "세무사 자격 취득" },
 ];
+
+export const CAREER_NOTE = "정부 기관 경영개선 컨설턴트로 매년 다수의 소상공인·중소기업 사업장을 직접 방문하여 세무 중심의 경영 진단을 하고 있습니다.";
 
 export const SERVICES: ServiceItem[] = [
   // 1. 기장 대리 및 세무 신고 (유지)
@@ -71,7 +69,8 @@ export const SERVICES: ServiceItem[] = [
     features: [
       "[양도] 양도소득세 비과세/감면 요건 검토 및 절세 전략 수립",
       "[증여] 증여세 신고 및 공제/감면 전략 수립 및 사전 계획 수립",
-      "[상속] 상속세 절세 플랜 수립, 재산 평가 및 상속세 준비 절차 관리"
+      "[상속] 상속세 절세 플랜 수립, 재산 평가 및 상속세 준비 절차 관리",
+      "[토지보상] 토지 수용·보상에 따른 양도소득세 검토 및 신고"
     ],
     detailLink: { href: "/property/", label: "양도·상속·증여 세무 상담 자세히 보기" },
   },

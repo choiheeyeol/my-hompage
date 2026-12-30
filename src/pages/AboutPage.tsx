@@ -2,7 +2,7 @@ import React from 'react';
 import { MessageCircle, MapPin, Clock, Phone, Mail, Scale, TrendingUp } from 'lucide-react';
 import Footer from '../components/Footer';
 import SiteNav from '../components/SiteNav';
-import { CAREER_HISTORY, CONTACT_INFO, MAP_URL } from '../constants';
+import { CAREER_HISTORY, CAREER_NOTE, CONTACT_INFO, MAP_URL } from '../constants';
 
 // 세무사 소개 페이지 (/about/): 인사말, 브랜드(인온SB) 이야기, 약력, 오시는 길
 // 얼굴 사진은 도용 우려로 넣지 않음
@@ -76,6 +76,7 @@ const AboutPage: React.FC = () => (
               </li>
             ))}
           </ol>
+          <p className="mt-10 bg-amber-50 border border-amber-200 rounded-xl p-5 text-slate-700 leading-relaxed">{CAREER_NOTE}</p>
         </div>
       </section>
 

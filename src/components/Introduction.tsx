@@ -1,5 +1,5 @@
 import React from 'react';
-import { CAREER_HISTORY } from '../constants';
+import { CAREER_HISTORY, CAREER_NOTE } from '../constants';
 import { BadgeCheck } from 'lucide-react';
 
 const Introduction: React.FC = () => {
@@ -85,6 +85,7 @@ const Introduction: React.FC = () => {
                   </div>
                 ))}
              </div>
+             <p className="mt-8 pt-5 border-t border-slate-700 text-sm text-slate-400 leading-relaxed">{CAREER_NOTE}</p>
           </div>
         </div>
       </div>
