@@ -23,23 +23,19 @@ export const CORE_VALUES: CoreValue[] = [
 ];
 
 export const CAREER_HISTORY: CareerItem[] = [
-  { 
-    id: 'current',  // 추가
-    period: "2005 - 현재", 
+  { id: 'current', period: "2005 - 현재",
     description: "최희열세무회계사무소 대표 세무사 (사업 생애주기별 컨설팅 전문)" },
-  // 통합: 2018년 이후의 주요 기관 컨설팅 경력 통합 및 강조
-  { 
-    id: 'government',  // 추가
-    period: "2018 - 현재", 
-    description: "서울신용보증재단, 소상공인시장진흥공단 등 위기 소상공인 선제 지원 및 사업 정리 컨설팅 수행 다수" },
-  // 기존의 2015-2017년 경력 유지
-  { 
-    id: 'mentor',  // 추가
-    period: "2015 - 2017", 
-    description: "창업진흥원 예비창업패키지 멘토, 기술개발진흥원 등 정부/기술 개발 평가위원 활동" }, 
-  { 
-    id: 'cert',  // 추가
-    period: "2004", 
+  { id: 'seoul', period: "2023 - 현재",
+    description: "서울신용보증재단 위기 소상공인 조기 발굴 및 선제 지원 등 경영개선 컨설팅 수행" },
+  { id: 'semas', period: "2018 - 현재",
+    description: "소상공인시장진흥공단 사업정리 컨설턴트" },
+  { id: 'mentor', period: "2018 - 2020",
+    description: "창업진흥원 예비창업패키지 전담 멘토" },
+  { id: 'advisor', period: "2009 - 2013",
+    description: "한국세무사회·중부지방세무사회 중소기업위원회 자문위원 (위촉직)" },
+  { id: 'land', period: "2005 - 2009",
+    description: "토지보상 등의 세무 업무 수행" },
+  { id: 'cert', period: "2004",
     description: "세무사 자격 취득 및 전문 세무 서비스 개시" },
 ];
 
