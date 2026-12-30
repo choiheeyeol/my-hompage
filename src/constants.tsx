@@ -33,7 +33,7 @@ export const CAREER_HISTORY: CareerItem[] = [
     description: "창업진흥원 예비창업패키지 전담 멘토" },
   { id: 'advisor', period: "2009 - 2013",
     description: "한국세무사회·중부지방세무사회 중소기업위원회 자문위원 (위촉직)" },
-  { id: 'land', period: "2005 - 2009",
+  { id: 'land', period: "2005 - 현재",
     description: "토지보상 등의 세무 업무 수행" },
   { id: 'cert', period: "2004",
     description: "세무사 자격 취득 및 전문 세무 서비스 개시" },
