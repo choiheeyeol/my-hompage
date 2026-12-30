@@ -25,9 +25,18 @@ const Footer: React.FC = () => {
                 href="https://www.youtube.com/playlist?list=PLcgw18wIW7J8"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="opacity-80 hover:opacity-100 hover:text-[#c9a227] hover:underline focus-visible:opacity-100 focus-visible:text-[#c9a227] focus-visible:underline underline-offset-[3px] transition-colors"
+                className="inline-block opacity-80 hover:opacity-100 hover:text-[#c9a227] hover:underline focus-visible:opacity-100 focus-visible:text-[#c9a227] focus-visible:underline underline-offset-[3px] transition-colors"
               >
                 한국세무사회 국민세금교실(거래처편) 무료교육 ↗
+              </a>
+              <span className="mx-2 opacity-50" aria-hidden="true">·</span>
+              <a
+                href="https://www.instagram.com/choiheeyeoltax/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block opacity-80 hover:opacity-100 hover:text-[#c9a227] hover:underline focus-visible:opacity-100 focus-visible:text-[#c9a227] focus-visible:underline underline-offset-[3px] transition-colors"
+              >
+                인온SB 인스타그램 소식지 ↗
               </a>
             </p>
           </div>
