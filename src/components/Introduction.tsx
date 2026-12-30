@@ -42,7 +42,7 @@ const Introduction: React.FC = () => {
             <p className="text-slate-400 leading-relaxed mb-8 text-lg">
               {/* 수정된 소개 문구: 2004년 합격 및 컨설팅 경험 강조 */}
               <strong>전문서비스 개시 이후</strong>, 오랜 기간 실무 경험을 쌓았습니다. <br className="hidden md:block"/>
-              단순히 세금을 계산하는 것을 넘어, <strong className="text-slate-200">정부 기관 위탁 컨설팅 노하우</strong>를 바탕으로<br className="hidden md:block"/>
+              단순히 세금을 계산하는 것을 넘어, <strong className="text-slate-200">정부 기관 위탁 컨설팅 노하우</strong>를 바탕으로 <br className="hidden md:block"/>
               사업의 시작부터 경영 개선, 그리고 사업 정리까지 <br className="hidden md:block"/>
               <strong className="text-slate-200">전 생애주기</strong>에 걸쳐 귀하의 재무 건전성과 성장을 지키는 전략적 파트너가 되겠습니다.
             </p>
